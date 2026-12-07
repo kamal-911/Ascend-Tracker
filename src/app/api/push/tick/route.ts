@@ -126,6 +126,12 @@ async function tick(req: Request) {
           await admin.from("notifications").insert({ user_id: p.id, kind: "recap", data: { period: "month", start } });
         }
       }
+      if (date.endsWith("-12-31")) {
+        const start = `${date.slice(0, 4)}-01-01`;
+        if (await once(p.id, `wrapped-year:${start}`)) {
+          await admin.from("notifications").insert({ user_id: p.id, kind: "recap", data: { period: "year", start } });
+        }
+      }
     }
   }
 

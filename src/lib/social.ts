@@ -95,10 +95,9 @@ export function noteText(n: Note): { text: string; href: string } {
     case "set":
       return { text: `You completed the ${d.set} set and got ${d.item} free 🏆`, href: "/shop" };
     case "recap":
-      return {
-        text: d.period === "month" ? `Your ${MONTH(String(d.start).slice(0, 7))} recap is ready` : `Your recap for the week of ${prettyDay(d.start)} is ready`,
-        href: `/recap?period=${d.period}&start=${d.start}`,
-      };
+      if (d.period === "year") return { text: `🎁 Your ${String(d.start).slice(0, 4)} Wrapped is here. Open it before Jan 15.`, href: `/wrapped?period=year&start=${d.start}` };
+      if (d.period === "month") return { text: `✨ Your ${MONTH(String(d.start).slice(0, 7))} Wrapped is ready`, href: `/wrapped?period=month&start=${d.start}` };
+      return { text: `Your recap for the week of ${prettyDay(d.start)} is ready`, href: `/recap?period=${d.period}&start=${d.start}` };
     default:
       return { text: n.kind, href: "/" };
   }

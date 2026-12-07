@@ -13,10 +13,10 @@ import { LeagueEmblem } from "@/components/LeagueEmblem";
 import { MedalBadge } from "@/components/MedalBadge";
 import { supabase } from "@/lib/supabase/client";
 import { useCountUp } from "@/lib/useCountUp";
-import { titleFor } from "@/lib/levels";
+import { levelFromXp, titleFor } from "@/lib/levels";
 import { LEAGUE_STYLE } from "@/lib/leagues";
 import { MEDAL_BY_KEY } from "@/lib/medals";
-import { prettyDay } from "@/lib/day";
+import { addDays, prettyDay } from "@/lib/day";
 import { STREAK_LABEL, personaFor, type WrappedData } from "@/lib/wrapped";
 
 export default function WrappedPage() {
@@ -28,6 +28,12 @@ const MS = 7000; // auto-advance per card
 function periodLabel(w: WrappedData) {
   return w.period === "year" ? w.from.slice(0, 4)
     : new Date(`${w.from}T00:00:00Z`).toLocaleString("en", { month: "long", year: "numeric", timeZone: "UTC" });
+}
+function bestLabel(w: WrappedData) {
+  if (!w.best) return "";
+  if (w.period === "year") return new Date(`${w.best.start}T00:00:00Z`).toLocaleString("en", { month: "long", timeZone: "UTC" });
+  const md = (k: string) => new Date(`${k}T00:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+  return `${md(w.best.start)}–${md(addDays(w.best.start, 6))}`;
 }
 const ORD = (n: number) => n + (["th", "st", "nd", "rd"][(n % 100 > 10 && n % 100 < 14) ? 0 : n % 10] ?? "th");
 
@@ -167,12 +173,12 @@ function PointsCard({ w }: { w: WrappedData }) {
     <div className="flex flex-1 flex-col justify-center">
       <Kicker>Points earned</Kicker>
       <Big value={w.points} />
-      <Line>Level {w.level} · {titleFor(w.level)}</Line>
+      <Line>Level {levelFromXp(w.xp)} · {titleFor(levelFromXp(w.xp))}</Line>
       <div className="mt-8 grid grid-cols-2 gap-2.5">
         {w.rank && <Stat label={`of ${w.of} in your team`} value={ORD(w.rank)} />}
         <Stat label="Perfect Days" value={w.perfect_days} />
         <Stat label="gems earned" value={`💎 ${w.gems.toLocaleString()}`} />
-        {w.best && <Stat label={`best ${w.period === "year" ? "month" : "week"} · ${w.best.label}`} value={w.best.points.toLocaleString()} />}
+        {w.best && <Stat label={`best ${w.period === "year" ? "month" : "week"} · ${bestLabel(w)}`} value={w.best.points.toLocaleString()} />}
       </div>
     </div>
   );

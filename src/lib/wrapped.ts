@@ -8,7 +8,7 @@ export type WrappedData = {
   active_days: number;     // days with any points
   points: number;
   perfect_days: number;
-  level: number;
+  xp: number;              // current XP (level shown is today's)
   rank: number | null; of: number;
   prayers: { on_time: number; jamaat: number; late: number; missed: number; fajr_on_time: number; men: boolean };
   deep: { minutes: number; best_day: string | null; best_minutes: number; sessions: number };
@@ -17,7 +17,7 @@ export type WrappedData = {
   diet: { on_goal_days: number };
   streak: { category: string; best: number };
   comebacks: number;
-  best: { label: string; points: number } | null;   // best month (year) or best week (month)
+  best: { start: string; points: number } | null;   // best month (year) or best week (month)
   medals: { key: string; tier: number }[];
   league_peak: League | null;
   gems: number;
