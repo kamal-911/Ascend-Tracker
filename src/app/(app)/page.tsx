@@ -15,6 +15,7 @@ import { ChestCard } from "@/components/ChestCard";
 import { QuestsCard } from "@/components/QuestsCard";
 import { GemsPill } from "@/components/GemsPill";
 import { QuoteCard } from "@/components/QuoteCard";
+import { WrappedBanner } from "@/components/WrappedBanner";
 import { InboxBell } from "@/components/InboxBell";
 import { PushPrompt } from "@/components/PushPrompt";
 import { supabase } from "@/lib/supabase/client";
@@ -94,6 +95,7 @@ export default function Today() {
 
       <PushPrompt />
 
+      <WrappedBanner />
       <StreakAlerts refreshKey={score?.total} />
 
       <QuoteCard />
