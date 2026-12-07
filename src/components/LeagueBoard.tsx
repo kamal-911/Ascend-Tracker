@@ -1,5 +1,6 @@
 "use client";
 
+import { LookName } from "@/components/Looks";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Card } from "@/components/ui";
@@ -40,8 +41,8 @@ export function LeagueBoard({ me, today }: { me: string; today: string }) {
             <Link key={r.user_id} href={`/u/${r.username}`}>
               <Card className={`flex items-center gap-3 ${r.user_id === me ? "ring-[#7c83ff]/60" : ""} ${z === "up" ? "!ring-emerald-400/40" : z === "down" ? "!ring-red-400/40" : ""}`}>
                 <span className="w-6 text-center font-bold text-zinc-500">{i + 1}</span>
-                <FramedAvatar url={r.avatar_url} name={r.username} accent={r.accent} frame={r.show_frame} />
-                <p className="flex-1 font-semibold">{r.display_name ?? r.username}</p>
+                <FramedAvatar uid={r.user_id} url={r.avatar_url} name={r.username} accent={r.accent} frame={r.show_frame} />
+                <p className="flex-1 font-semibold"><LookName uid={r.user_id}>{r.display_name ?? r.username}</LookName></p>
                 <span className={`text-xs font-bold ${z === "up" ? "text-emerald-300" : z === "down" ? "text-red-300" : "text-zinc-500"}`}>
                   {z === "up" ? "▲" : z === "down" ? "▼" : "•"}
                 </span>

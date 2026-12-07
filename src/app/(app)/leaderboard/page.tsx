@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useApp } from "@/components/AppProvider";
 import { Card, PageTitle, Segmented } from "@/components/ui";
+import { LookName, LookTitle } from "@/components/Looks";
 import { FramedAvatar, nameClass } from "@/components/Flair";
 import { LeagueBoard } from "@/components/LeagueBoard";
 import { medalTitle } from "@/lib/medals";
@@ -76,10 +77,10 @@ export default function Leaderboard() {
             <Link key={r.user_id} href={`/u/${r.username}`}>
               <Card className={`flex items-center gap-3 ${r.user_id === user.id ? "ring-[#7c83ff]/60" : ""}`}>
                 <span className={`w-6 text-center font-bold ${i === 0 ? "text-amber-300" : i === 1 ? "text-zinc-300" : i === 2 ? "text-orange-400" : "text-zinc-500"}`}>{i + 1}</span>
-                <FramedAvatar url={r.avatar_url} name={r.username} accent={r.accent} frame={r.show_frame} />
+                <FramedAvatar uid={r.user_id} url={r.avatar_url} name={r.username} accent={r.accent} frame={r.show_frame} />
                 <div className="flex-1">
-                  <p className={`font-semibold ${nameClass(lvl)}`}>{r.display_name ?? r.username}</p>
-                  <p className="text-xs text-zinc-400">Lv {lvl} · {medalTitle(r.custom_title_key, r.custom_title_tier) ?? titleFor(lvl)}{r.perfect_days ? ` · ${r.perfect_days} perfect` : ""}</p>
+                  <p className="font-semibold"><LookName uid={r.user_id} className={nameClass(lvl)}>{r.display_name ?? r.username}</LookName></p>
+                  <p className="text-xs text-zinc-400">Lv {lvl} · <LookTitle uid={r.user_id} fallback={medalTitle(r.custom_title_key, r.custom_title_tier) ?? titleFor(lvl)} />{r.perfect_days ? ` · ${r.perfect_days} perfect` : ""}</p>
                 </div>
                 <span className="font-bold tabular-nums">{value(r).toLocaleString()}</span>
               </Card>
@@ -106,9 +107,9 @@ function Podium({ rows, value, me }: { rows: Row[]; value: (r: Row) => number; m
         return (
           <Link key={r.user_id} href={`/u/${r.username}`} className="flex flex-col items-center">
             <div className={i === 0 ? "pop" : ""}>
-              <FramedAvatar url={r.avatar_url} name={r.username} size={i === 0 ? 64 : 52} accent={r.accent} frame={r.show_frame} />
+              <FramedAvatar uid={r.user_id} url={r.avatar_url} name={r.username} size={i === 0 ? 64 : 52} accent={r.accent} frame={r.show_frame} />
             </div>
-            <p className={`mt-1.5 max-w-full truncate text-sm font-semibold ${r.user_id === me ? "text-[#b4b8ff]" : ""} ${nameClass(levelFromXp(r.xp))}`}>{r.display_name ?? r.username}</p>
+            <p className={`mt-1.5 max-w-full truncate text-sm font-semibold ${r.user_id === me ? "text-[#b4b8ff]" : ""} `}><LookName uid={r.user_id} className={nameClass(levelFromXp(r.xp))}>{r.display_name ?? r.username}</LookName></p>
             <p className="text-xs tabular-nums text-zinc-400">{value(r).toLocaleString()}</p>
             <div className={`mt-2 flex w-full items-start justify-center rounded-t-2xl bg-gradient-to-b ${C[i]} pt-2 text-2xl ring-1 ring-white/10`} style={{ height: H[i] }}>
               {M[i]}

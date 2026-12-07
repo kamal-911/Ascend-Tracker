@@ -11,6 +11,7 @@ export const PUSH_TYPES = [
   ["reactions", "Reactions to your posts"],
   ["team", "Teammates' medals and level-ups"],
   ["recaps", "Weekly and monthly recaps"],
+  ["gifts", "Gifts and set rewards"],
 ] as const;
 export type PushType = (typeof PUSH_TYPES)[number][0];
 
@@ -24,5 +25,6 @@ export function prefForKind(kind: string): PushType {
   if (kind.startsWith("rival")) return "rivals";
   if (kind === "recap") return "recaps";
   if (kind === "league") return "leagues";
+  if (kind === "gift" || kind === "set") return "gifts";
   return "challenges";
 }

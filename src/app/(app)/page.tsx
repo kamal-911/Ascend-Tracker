@@ -79,7 +79,7 @@ export default function Today() {
       {score?.perfect && <Confetti id={`perfect-${today}`} />}
       <div className="flex items-center gap-3">
         <Link href={`/u/${profile.username}`}>
-          <FramedAvatar url={profile.avatar_url} name={profile.username ?? "?"} size={46} accent={profile.accent} frame={profile.show_frame} />
+          <FramedAvatar uid={user.id} url={profile.avatar_url} name={profile.username ?? "?"} size={46} accent={profile.accent} frame={profile.show_frame} />
         </Link>
         <div className="flex-1">
           <p className="text-[13px] font-medium uppercase tracking-wide text-zinc-500">{prettyDay(today)}</p>

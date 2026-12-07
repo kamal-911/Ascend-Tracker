@@ -1,5 +1,7 @@
 "use client";
 
+import { LookName, LookTitle, useLooks } from "@/components/Looks";
+import { bannerBg } from "@/lib/shop";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -18,6 +20,7 @@ type Row = { user_id: string; total: number; xp: number };
 export default function ProfilePage() {
   const { username } = useParams<{ username: string }>();
   const { user, today } = useApp();
+  const looks = useLooks();
   const [p, setP] = useState<Profile | null | undefined>(undefined);
   const [week, setWeek] = useState<{ pts: number; rank: number; of: number } | null>(null);
   const [month, setMonth] = useState<{ pts: number; rank: number; of: number } | null>(null);
@@ -47,6 +50,7 @@ export default function ProfilePage() {
     })();
   }, [username, today]);
 
+  const banner = looks.of(p?.id).banner;
   if (p === undefined) return <p className="text-zinc-500">Loading…</p>;
   if (!p) return <p>No one with that username.</p>;
   const lp = levelProgress(xp);
@@ -59,13 +63,16 @@ export default function ProfilePage() {
   return (
     <div className="space-y-4">
       <Card className="relative overflow-hidden text-center">
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-28 opacity-60"
-          style={{ background: `radial-gradient(120% 100% at 50% 0%, ${(p.accent && ACCENTS[p.accent]) || "#7c83ff"}55, transparent 70%)` }} />
+        {banner
+          ? <div className="pointer-events-none absolute inset-x-0 top-0 h-28" style={{ background: bannerBg(banner), maskImage: "linear-gradient(#000 55%, transparent)", WebkitMaskImage: "linear-gradient(#000 55%, transparent)" }} />
+          : <div className="pointer-events-none absolute inset-x-0 top-0 h-28 opacity-60"
+              style={{ background: `radial-gradient(120% 100% at 50% 0%, ${(p.accent && ACCENTS[p.accent]) || "#7c83ff"}55, transparent 70%)` }} />}
         <div className="relative flex justify-center">
-          <FramedAvatar url={p.avatar_url} name={p.username ?? "?"} size={96} accent={p.accent} frame={p.show_frame} />
+          <FramedAvatar uid={p.id} url={p.avatar_url} name={p.username ?? "?"} size={96} accent={p.accent} frame={p.show_frame} />
         </div>
-        <h1 className={`mt-3 text-2xl font-bold ${nameClass(lp.level)}`}>{p.display_name ?? p.username}</h1>
-        <p className="text-sm text-zinc-400">@{p.username} · {p.gender === "female" ? "Female" : p.gender === "male" ? "Male" : ""}</p>
+        <h1 className="relative mt-3 text-2xl font-bold"><LookName uid={p.id} className={nameClass(lp.level)}>{p.display_name ?? p.username}</LookName></h1>
+        <LookTitle uid={p.id} className="relative block text-sm" />
+        <p className="relative text-sm text-zinc-400">@{p.username} · {p.gender === "female" ? "Female" : p.gender === "male" ? "Male" : ""}</p>
         <p className="mt-2 inline-block rounded-full bg-indigo-500/20 px-3 py-1 text-sm text-indigo-200">
           Level {lp.level} · {custom ?? lp.title}
         </p>

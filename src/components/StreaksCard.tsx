@@ -1,5 +1,6 @@
 "use client";
 
+import { MyFlame } from "@/components/Looks";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { Card } from "@/components/ui";
@@ -43,7 +44,7 @@ export function StreaksCard({ refreshKey }: { refreshKey?: unknown }) {
           <div key={r.category}
             className={`rounded-xl px-2 py-2 text-center ${r.current > 0 ? "bg-orange-500/15" : "bg-white/[0.07]"}`}>
             <p className={`text-lg font-bold tabular-nums ${r.current > 0 ? "text-orange-300" : "text-zinc-500"}`}>
-              {r.current > 0 ? "🔥" : ""}{r.current}
+              {r.current > 0 ? <MyFlame /> : ""}{r.current}
             </p>
             <p className="text-[11px] text-zinc-400">{STREAK_LABELS[r.category]}</p>
           </div>
