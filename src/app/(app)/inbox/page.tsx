@@ -1,5 +1,6 @@
 "use client";
 
+import { LookName } from "@/components/Looks";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useState } from "react";
@@ -92,9 +93,9 @@ function TeamFeed() {
         <Card key={a.id}>
           <div className="flex items-start gap-3">
             <Link href={`/u/${a.user.username}`}>
-              <FramedAvatar url={a.user.avatar_url} name={a.user.username} size={36} accent={a.user.accent} frame={a.user.show_frame} />
+              <FramedAvatar uid={a.user.id} url={a.user.avatar_url} name={a.user.username} size={36} accent={a.user.accent} frame={a.user.show_frame} />
             </Link>
-            <p className="flex-1 text-sm"><span className="font-semibold">{whoName(a.user)}</span> {activityText(a)}</p>
+            <p className="flex-1 text-sm"><span className="font-semibold"><LookName uid={a.user.id}>{whoName(a.user)}</LookName></span> {activityText(a)}</p>
             <span className="text-xs text-zinc-500">{timeAgo(a.created_at)}</span>
           </div>
           <div className="mt-2 flex gap-1.5 pl-12">

@@ -133,7 +133,7 @@ function ChallengeCard({ c, today }: { c: Challenge; today: string }) {
             <div key={p.pair_no} className={`flex items-center gap-3 rounded-xl px-3 py-2 ${p.mine ? "bg-indigo-500/15 ring-1 ring-indigo-500/40" : "bg-white/[0.05]"}`}>
               <span className="w-6 font-bold text-zinc-300">#{p.rank}</span>
               <span className="flex -space-x-2">
-                {p.members.map((m) => <FramedAvatar key={m.id} url={m.avatar_url} name={m.username} size={28} />)}
+                {p.members.map((m) => <FramedAvatar key={m.id} uid={m.id} url={m.avatar_url} name={m.username} size={28} />)}
               </span>
               <span className="flex-1 text-sm">{p.members.map(whoName).join(" & ")}</span>
               {p.mine && <span className="text-xs text-zinc-300">{fmt(p.avg, c.metric)} avg</span>}
@@ -164,7 +164,7 @@ function RivalSection({ r, team, call }: { r: Rivals; team: Who[]; call: (fn: st
       {live.map((x) => (
         <div key={x.id} className="rounded-xl bg-white/[0.05] p-3 text-sm">
           <div className="flex items-center gap-3">
-            <FramedAvatar url={x.them.avatar_url} name={x.them.username} size={32} accent={x.them.accent} frame={x.them.show_frame} />
+            <FramedAvatar uid={x.them.id} url={x.them.avatar_url} name={x.them.username} size={32} accent={x.them.accent} frame={x.them.show_frame} />
             <div className="flex-1">
               <p className="font-semibold">{whoName(x.them)}</p>
               <p className="text-xs text-zinc-400">Week of {prettyDay(x.week_start)} to {prettyDay(addDays(x.week_start, 6))}</p>

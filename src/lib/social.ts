@@ -44,6 +44,11 @@ export function activityText(a: { kind: string; ref: string | null; tier: number
     case "challenge": return `completed the challenge “${a.ref}”`;
     case "rival": return `won a rival week against @${a.ref}`;
     case "chest": return "opened a LEGENDARY chest 🌟";
+    case "gift": {
+      const [item, to] = (a.ref ?? "").split("|");
+      return `gifted ${to} the ${item} 🎁`;
+    }
+    case "set": return `completed the ${a.ref} set 🏆`;
     case "league": return `moved up to the ${LEAGUE_STYLE[a.ref as League]?.name ?? a.ref} League`;
     default: return "";
   }
@@ -85,6 +90,10 @@ export function noteText(n: Note): { text: string; href: string } {
         href: "/leaderboard?tab=league",
       };
     }
+    case "gift":
+      return { text: `${from} gifted you ${d.item} 🎁 Equip it in the shop.`, href: "/shop" };
+    case "set":
+      return { text: `You completed the ${d.set} set and got ${d.item} free 🏆`, href: "/shop" };
     case "recap":
       return {
         text: d.period === "month" ? `Your ${MONTH(String(d.start).slice(0, 7))} recap is ready` : `Your recap for the week of ${prettyDay(d.start)} is ready`,

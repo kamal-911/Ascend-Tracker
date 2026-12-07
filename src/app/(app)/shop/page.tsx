@@ -6,6 +6,7 @@ import { createPortal } from "react-dom";
 import { useApp } from "@/components/AppProvider";
 import { Button, ErrorText } from "@/components/ui";
 import { Flame, ItemArt, ShopFrame, ShopName } from "@/components/ShopArt";
+import { useLooks } from "@/components/Looks";
 import { GiftPicker, MysteryCard, MysteryReveal, SetsSection } from "@/components/ShopExtras";
 import { FramedAvatar } from "@/components/Flair";
 import { supabase } from "@/lib/supabase/client";
@@ -29,13 +30,15 @@ export default function ShopPage() {
   const [sets, setSets] = useState<ShopSet[]>([]);
   const [won, setWon] = useState<ShopItem | null>(null);
 
+  const looks = useLooks();
   const load = useCallback(async () => {
     const sb = supabase();
+    looks.refresh();
     const [{ data: rows }, { data: g }, { data: st }] = await Promise.all([sb.rpc("shop_catalog"), sb.rpc("my_gems"), sb.rpc("shop_sets")]);
     setItems((rows ?? []) as ShopItem[]);
     setSets((st ?? []) as ShopSet[]);
     setGems((g as number | null) ?? 0);
-  }, []);
+  }, [looks.refresh]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { load(); }, [load]);
 
   const all = useMemo(() => items ?? [], [items]);
@@ -218,7 +221,7 @@ function TryOn({ item, all }: { item: ShopItem; all: ShopItem[] }) {
           <div className="h-12 w-12 rounded-full" style={{ border: `5px solid ${acc}`, boxShadow: `0 0 16px ${acc}88` }} />
           <div className="flex-1"><div className="text-sm font-bold">Today</div><div className="mt-1 h-1.5 rounded-full" style={{ background: acc, width: "70%" }} /></div>
         </div>
-        <div className="mt-2 rounded-xl py-2 text-center text-sm font-bold text-black" style={{ background: acc }}>Buttons and rings use this color</div>
+        <div className="mt-2 rounded-xl py-2 text-center text-sm font-bold text-black" style={{ background: acc }}>Background glow and buttons use this color</div>
       </div>
     );
   }

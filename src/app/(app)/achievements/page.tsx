@@ -1,5 +1,6 @@
 "use client";
 
+import { MyFlame } from "@/components/Looks";
 import { useCallback, useEffect, useState } from "react";
 import { useApp } from "@/components/AppProvider";
 import { MedalBadge } from "@/components/MedalBadge";
@@ -66,7 +67,7 @@ export default function Achievements() {
             <div key={r.category} className="flex items-center justify-between text-sm">
               <span className="text-zinc-300">{STREAK_LABELS[r.category]}</span>
               <span className="tabular-nums">
-                <span className={r.current ? "font-bold text-orange-300" : "text-zinc-500"}>🔥 {r.current}</span>
+                <span className={r.current ? "font-bold text-orange-300" : "text-zinc-500"}><MyFlame /> {r.current}</span>
                 <span className="ml-3 text-zinc-500">best {r.best}</span>
               </span>
             </div>

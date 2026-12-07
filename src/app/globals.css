@@ -8,6 +8,10 @@
   --accent: #7c83ff;
   --accent-2: #b26bff;
   --gold: #f5c542;
+  --glow-a: rgba(124, 131, 255, 0.16);
+  --glow-b: rgba(178, 107, 255, 0.12);
+  --btn-a: #8b91ff;
+  --btn-b: #6a63f5;
 }
 
 html { background: var(--bg); }
@@ -16,8 +20,8 @@ body {
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   -webkit-tap-highlight-color: transparent;
   background:
-    radial-gradient(900px 500px at 15% -10%, rgba(124, 131, 255, 0.16), transparent 60%),
-    radial-gradient(700px 420px at 110% 0%, rgba(178, 107, 255, 0.12), transparent 60%),
+    radial-gradient(900px 500px at 15% -10%, var(--glow-a), transparent 60%),
+    radial-gradient(700px 420px at 110% 0%, var(--glow-b), transparent 60%),
     var(--bg);
   background-attachment: fixed;
   letter-spacing: -0.01em;

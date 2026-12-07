@@ -14,7 +14,7 @@ export function Card({ children, className = "" }: { children: React.ReactNode; 
 export function Button({ children, variant = "primary", className = "", ...rest }:
   React.ButtonHTMLAttributes<HTMLButtonElement> & { variant?: "primary" | "ghost" | "danger" }) {
   const styles = {
-    primary: "bg-gradient-to-b from-[#8b91ff] to-[#6a63f5] text-white shadow-[0_6px_20px_-6px_rgba(124,131,255,0.7),inset_0_1px_0_rgba(255,255,255,0.25)] hover:brightness-110",
+    primary: "bg-gradient-to-b from-[var(--btn-a)] to-[var(--btn-b)] text-white shadow-[0_6px_20px_-6px_rgba(124,131,255,0.7),inset_0_1px_0_rgba(255,255,255,0.25)] hover:brightness-110",
     ghost: "bg-white/[0.07] text-zinc-100 ring-1 ring-white/10 hover:bg-white/[0.11]",
     danger: "bg-gradient-to-b from-rose-500 to-rose-600 text-white hover:brightness-110",
   }[variant];

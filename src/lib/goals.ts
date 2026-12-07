@@ -1,8 +1,8 @@
 // Mirrors private.score_day: points come from moving toward the goal, not from logging.
 export type Goal = "lose" | "maintain" | "gain";
 
-export const DIET_PTS = 5;
-export const WEIGHT_PTS = 20;
+export const DIET_PTS = 2;
+export const WEIGHT_PTS = 10;
 export const MAINTAIN_KCAL = 0.1; // within 10% of target
 export const MAINTAIN_KG = 1;     // within 1 kg of last weigh-in
 

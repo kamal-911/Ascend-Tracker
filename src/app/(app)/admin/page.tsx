@@ -8,6 +8,7 @@ import { AdminChallenges } from "@/components/AdminChallenges";
 import { AdminQuotes } from "@/components/AdminQuotes";
 import { AdminLeagues } from "@/components/AdminLeagues";
 import { AdminQuests } from "@/components/AdminQuests";
+import { AdminShop } from "@/components/AdminShop";
 import type { Gym, Profile } from "@/lib/types";
 
 export default function Admin() {
@@ -101,6 +102,7 @@ export default function Admin() {
       </Card>
       <AdminLeagues teamId={profile.team_id!} />
       <AdminQuests />
+      <AdminShop />
       <AdminQuotes teamId={profile.team_id!} />
       <ErrorText error={error} />
     </div>
