@@ -8,10 +8,10 @@ import { PRAYERS, prayerTimesForDay, type Method, type Prayer } from "@/lib/pray
 import { formatTime } from "@/lib/day";
 
 const STATUSES = [
-  { key: "on_time", label: "On time", pts: "10" },
-  { key: "jamaat", label: "Jamaat", pts: "15" },
-  { key: "late", label: "Late", pts: "4" },
-  { key: "missed", label: "Missed", pts: "0" },
+  { key: "on_time", label: "On time", pts: "+3" },
+  { key: "jamaat", label: "Jamaat", pts: "+5" },
+  { key: "late", label: "Late", pts: "+1" },
+  { key: "missed", label: "Missed", pts: "−2" },
 ] as const;
 
 const NAMES: Record<Prayer, string> = { fajr: "Fajr", dhuhr: "Dhuhr", asr: "Asr", maghrib: "Maghrib", isha: "Isha" };
