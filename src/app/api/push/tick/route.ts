@@ -39,11 +39,18 @@ async function tick(req: Request) {
   const now = new Date();
   let sent = 0;
 
-  const [{ data: subRows }, { data: setRows }, { data: profRows }] = await Promise.all([
+  const [{ data: subRows }, { data: setRows }, { data: profRows }, { data: memRows }] = await Promise.all([
     admin.from("push_subscriptions").select("*"),
     admin.from("settings").select("user_id,timezone,lat,lng,prayer_method,asr_school,wind_down_at,gym_start,gym_end,sleep_by,push_prefs"),
     admin.from("profiles").select("id,team_id,username,display_name,avatar_url,accent,show_frame,onboarded,disabled"),
+    admin.from("memberships").select("team_id,user_id"),
   ]);
+  // People can be in several teams.
+  const teamsOf = new Map<string, Set<string>>();
+  for (const m of (memRows ?? []) as { team_id: string; user_id: string }[]) {
+    teamsOf.set(m.user_id, (teamsOf.get(m.user_id) ?? new Set()).add(m.team_id));
+  }
+  const inTeam = (uid: string, team: string) => teamsOf.get(uid)?.has(team) ?? false;
   const subsBy = new Map<string, Sub[]>();
   for (const s of (subRows ?? []) as Sub[]) subsBy.set(s.user_id, [...(subsBy.get(s.user_id) ?? []), s]);
   const settingsBy = new Map(((setRows ?? []) as Settings[]).map((s) => [s.user_id, s]));
@@ -138,7 +145,7 @@ async function tick(req: Request) {
   // 2. Challenges ending: a nudge at 6 PM on the last day.
   const { data: ending } = await admin.from("challenges").select("id,team_id,title,end_day").eq("status", "active");
   for (const c of (ending ?? []) as { id: string; team_id: string; title: string; end_day: string }[]) {
-    for (const p of profiles.filter((x) => x.team_id === c.team_id && subsBy.has(x.id))) {
+    for (const p of profiles.filter((x) => inTeam(x.id, c.team_id) && subsBy.has(x.id))) {
       const tz = settingsBy.get(p.id)?.timezone || "Asia/Karachi";
       const date = localDate(now, tz);
       if (dayKey(now, tz) === c.end_day && due(now, zonedToDate(date, "18:00", tz)) && await once(p.id, `ending:${c.id}`)) {
@@ -159,10 +166,15 @@ async function tick(req: Request) {
   // 4. Team news: tell teammates about medals, level-ups and wins.
   const { data: acts } = await admin.from("activity").update({ pushed_at: now.toISOString() })
     .is("pushed_at", null).gt("created_at", since).select("*");
+  const told = new Set<string>();
   for (const a of (acts ?? []) as { id: number; team_id: string; user_id: string; kind: string; ref: string | null; tier: number | null }[]) {
     const who = profiles.find((x) => x.id === a.user_id);
     if (!who) continue;
-    for (const mate of profiles.filter((x) => x.team_id === a.team_id && x.id !== a.user_id)) {
+    for (const mate of profiles.filter((x) => inTeam(x.id, a.team_id) && x.id !== a.user_id)) {
+      // The same news is posted once per team; tell each teammate once.
+      const k = `${mate.id}|${a.user_id}|${a.kind}|${a.ref}|${a.tier}`;
+      if (told.has(k)) continue;
+      told.add(k);
       await push(mate.id, "team", { title: "Team news", body: `${whoName(who)} ${activityText(a)}`, url: "/inbox?tab=team", tag: `a-${a.id}` });
     }
   }

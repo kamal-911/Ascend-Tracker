@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { useApp } from "@/components/AppProvider";
+import { TeamChip } from "@/components/Teams";
 import { FramedAvatar } from "@/components/Flair";
 import { Button, Card, ErrorText, Select } from "@/components/ui";
 import { supabase } from "@/lib/supabase/client";
@@ -32,12 +33,12 @@ export default function Compete() {
     const sb = supabase();
     const [c, r, t] = await Promise.all([
       sb.rpc("challenges_overview"), sb.rpc("rivals_overview"),
-      sb.from("profiles").select("id,username,display_name,avatar_url,accent,show_frame").eq("onboarded", true).eq("disabled", false).order("username"),
+      sb.rpc("team_people"),
     ]);
     if (c.error) setError(c.error.message);
     setChallenges((c.data ?? []) as Challenge[]);
     setRivals(r.data as Rivals);
-    setTeam(((t.data ?? []) as Who[]).filter((w) => w.id !== user.id));
+    setTeam(((t.data ?? []) as (Who & { onboarded: boolean })[]).filter((w) => w.id !== user.id && w.onboarded));
   }, [user.id]);
   useEffect(() => { load(); }, [load]);
 
@@ -53,7 +54,10 @@ export default function Compete() {
 
   return (
     <div className="space-y-4">
-      <h1 className="text-[32px] font-bold leading-tight">Compete</h1>
+      <div className="flex items-center justify-between gap-3">
+        <h1 className="text-[32px] font-bold leading-tight">Compete</h1>
+        <TeamChip />
+      </div>
       <ErrorText error={error} />
 
       <h2 className="font-semibold">Challenges</h2>

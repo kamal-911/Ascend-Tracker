@@ -70,7 +70,7 @@ export default function Weight() {
 
   useEffect(() => {
     if (!thisWeek) return setPts(0);
-    supabase().from("daily_scores").select("weight_pts").eq("day", thisWeek.day).maybeSingle()
+    supabase().from("daily_scores").select("weight_pts").eq("user_id", user.id).eq("day", thisWeek.day).maybeSingle()
       .then(({ data }: { data: { weight_pts: number } | null }) => setPts(data?.weight_pts ?? 0));
   }, [thisWeek?.day, thisWeek?.kg]); // eslint-disable-line react-hooks/exhaustive-deps
 
