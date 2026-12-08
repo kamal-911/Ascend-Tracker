@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useApp } from "@/components/AppProvider";
-import { Card, PageTitle, Segmented } from "@/components/ui";
+import { Card, Segmented } from "@/components/ui";
+import { TeamChip } from "@/components/Teams";
 import { LookName, LookTitle } from "@/components/Looks";
 import { FramedAvatar, nameClass } from "@/components/Flair";
 import { LeagueBoard } from "@/components/LeagueBoard";
@@ -47,7 +48,10 @@ export default function Leaderboard() {
 
   return (
     <div>
-      <PageTitle title="Leaderboard" />
+      <div className="mb-5 flex items-center justify-between gap-3">
+        <h1 className="text-[32px] font-bold leading-tight">Leaderboard</h1>
+        <TeamChip />
+      </div>
       <div className="mb-3">
         <Segmented value={view} onChange={setView} options={[["league", "My league"], ["ranks", "Rankings"]]} />
       </div>

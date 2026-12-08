@@ -96,3 +96,7 @@ main > *:nth-child(n+6), .stagger > *:nth-child(n+6) { animation-delay: 0.2s; }
 .wrap-pop { animation: wrap-pop .7s cubic-bezier(.2,1.4,.4,1) both; }
 @keyframes wrap-bar { from { width: 0%; } to { width: 100%; } }
 .wrap-bar { animation: wrap-bar linear forwards; }
+
+/* Teams: bottom sheet slides up. */
+@keyframes sheet-up { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+.sheet-up { animation: sheet-up 0.22s ease-out; }

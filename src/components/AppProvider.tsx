@@ -46,7 +46,10 @@ export function AppProvider({ children, stage }: { children: React.ReactNode; st
       await sb.auth.signOut();
       return router.replace("/login?disabled=1");
     }
-    if (!profile.team_id) return router.replace("/join");
+    // No team yet, or an invite link was opened before signing in: show the join screen.
+    let invite: string | null = null;
+    try { invite = localStorage.getItem("ascend_invite"); } catch {}
+    if (!profile.team_id || invite) return router.replace("/join");
     if (stage === "app" && !profile.onboarded) return router.replace("/onboarding");
     if (stage === "onboarding" && profile.onboarded) return router.replace("/");
     setState({ user, profile, settings });
